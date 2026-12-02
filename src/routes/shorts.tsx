@@ -10,6 +10,8 @@ import { ShortsComments } from "@/components/ShortsComments";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { useMyProfile } from "@/hooks/use-profile";
 import { ImaVideoAd } from "@/components/ImaVideoAd";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
+import { getExternalCreator, getYouTubeThumbnail, getYouTubeVideoId } from "@/lib/youtube";
 
 
 export const Route = createFileRoute("/shorts")({
@@ -22,6 +24,7 @@ type Short = {
   description: string | null;
   category: string;
   video_url: string;
+  tags: string[] | null;
   renditions: unknown;
   thumbnail_url: string;
   like_count: number;
@@ -52,7 +55,7 @@ function buildFeed(rows: Short[]): FeedNode[] {
   return out;
 }
 
-const SELECT = "id, title, description, category, video_url, renditions, thumbnail_url, like_count, save_count, view_count, comment_count, user_id, created_at, profiles(username, display_name, avatar_url, creator_tier)";
+const SELECT = "id, title, description, category, video_url, renditions, thumbnail_url, tags, like_count, save_count, view_count, comment_count, user_id, created_at, profiles(username, display_name, avatar_url, creator_tier)";
 
 
 function ShortsPage() {
@@ -373,6 +376,8 @@ function ShortItem({
   const progressRef = useRef<HTMLDivElement>(null);
   const lastTapRef = useRef(0);
   const viewedRef = useRef(false);
+  const externalCreator = getExternalCreator(short.tags);
+  const isYouTubeVideo = !!getYouTubeVideoId(short.video_url);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -443,7 +448,18 @@ function ShortItem({
       className="relative w-full h-[100dvh] snap-start snap-always flex items-center justify-center bg-black md:gap-5 md:px-4"
     >
       <div className="relative h-full w-full md:w-auto md:h-[95%] md:aspect-[9/16] max-w-full bg-black overflow-hidden md:rounded-2xl md:shadow-[0_0_60px_rgba(123,47,255,0.25)] flex items-center justify-center">
-        {shouldMount ? (
+        {shouldMount ? isYouTubeVideo ? (
+          <YouTubeEmbed
+            src={short.video_url}
+            title={short.title}
+            autoPlay={isActive}
+            isPlaying={isActive}
+            muted={muted}
+            volume={volume}
+            loop
+            className="w-full h-full"
+          />
+        ) : (
           <video
             ref={videoRef}
             src={resolveVideoSrc(pickRendition(parseRenditions(short.renditions), short.video_url))}
@@ -461,7 +477,7 @@ function ShortItem({
             className="w-full h-full object-contain md:max-w-full md:max-h-full md:w-auto md:h-auto"
           />
         ) : (
-          <img src={short.thumbnail_url} alt="" className="max-w-full max-h-full w-auto h-auto object-contain opacity-70" loading="lazy" />
+          <img src={short.thumbnail_url || getYouTubeThumbnail(short.video_url) || ""} alt="" className="max-w-full max-h-full w-auto h-auto object-contain opacity-70" loading="lazy" />
         )}
 
         {isActive && (
@@ -471,7 +487,15 @@ function ShortItem({
         )}
 
         <div className="absolute inset-x-0 bottom-0 p-4 pb-20 pr-20 md:p-5 md:pb-5 md:pr-5 bg-gradient-to-t from-black/85 via-black/40 to-transparent text-white">
-          {short.profiles && (
+          {externalCreator ? (
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-10 h-10 rounded-full bg-bg-surface border border-rise flex items-center justify-center font-bold">▶</span>
+              <div>
+                <div className="font-bold">{externalCreator}</div>
+                <span className="text-xs uppercase tracking-wide text-brand-orange font-bold">Original YouTube creator</span>
+              </div>
+            </div>
+          ) : short.profiles && (
             <Link to="/$username" params={{ username: short.profiles.username }} className="flex items-center gap-2 mb-3">
               <div className="w-10 h-10 rounded-full bg-bg-surface border-2 border-brand-purple flex items-center justify-center font-bold overflow-hidden">
                 {short.profiles.avatar_url ? (

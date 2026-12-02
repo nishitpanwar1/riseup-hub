@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Restore and add the previously validated set of 100 creator-hosted videos across 10 niches
+- [ ] Support creator-hosted video playback in feed, Shorts, and watch pages
+- [ ] Verify imported rows and playback on the live preview
 - [x] Record the unique-identity direction (Ember Deck) in memory
 - [ ] Replace the YouTube-copy tokens with the RiseUp Ember Deck system (styles.css, fonts, root)
 - [ ] Restyle shell: wordmark, top bar, sidebar nav, mobile tab bar

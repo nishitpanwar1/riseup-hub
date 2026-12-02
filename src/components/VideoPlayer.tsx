@@ -4,9 +4,12 @@ import {
   PictureInPicture2, RotateCcw, RotateCw, Check,
 } from "lucide-react";
 import type { Rendition } from "@/lib/transcode";
+import { getYouTubeVideoId } from "@/lib/youtube";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 
 type Props = {
   src: string;
+  title?: string;
   poster?: string | null;
   renditions: Rendition[];
   quality: string;
@@ -28,7 +31,7 @@ function fmt(t: number) {
 }
 
 /** YouTube-style control panel for long-form playback. */
-export function VideoPlayer({ src, poster, renditions, quality, onQualityChange, onTimeUpdate, autoPlay }: Props) {
+export function VideoPlayer({ src, title, poster, renditions, quality, onQualityChange, onTimeUpdate, autoPlay }: Props) {
   const shellRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hideTimer = useRef<number | undefined>(undefined);
@@ -132,6 +135,20 @@ export function VideoPlayer({ src, poster, renditions, quality, onQualityChange,
   const activeLabel = quality === "auto"
     ? "Auto"
     : renditions.find(r => String(r.height) === quality)?.label ?? quality;
+
+  if (getYouTubeVideoId(src)) {
+    return (
+      <div ref={shellRef} className="relative w-full aspect-video overflow-hidden bg-black">
+        <YouTubeEmbed
+          src={src}
+          title={title ?? "RiseUp creator video"}
+          autoPlay={autoPlay}
+          muted={!!autoPlay}
+          className="w-full h-full"
+        />
+      </div>
+    );
+  }
 
   return (
     <div

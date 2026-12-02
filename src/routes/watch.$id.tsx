@@ -15,6 +15,7 @@ import { resolveVideoSrc } from "@/lib/video-url";
 import { parseRenditions, pickRendition, type Rendition } from "@/lib/transcode";
 import { useMyProfile } from "@/hooks/use-profile";
 import { ogImageUrl } from "@/lib/site";
+import { getExternalCreator } from "@/lib/youtube";
 
 export const Route = createFileRoute("/watch/$id")({
   head: ({ params }) => ({
@@ -106,6 +107,7 @@ function WatchPage() {
   if (!video) return <Center>Video not found</Center>;
 
   const profile: any = Array.isArray(video.profiles) ? video.profiles[0] : video.profiles;
+  const externalCreator = getExternalCreator(video.tags);
 
   const onTimeUpdate = async (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const v = e.currentTarget;
@@ -195,6 +197,7 @@ function WatchPage() {
         ) : (
           <VideoPlayer
             src={resolveVideoSrc(activeSrc)}
+            title={video.title}
             poster={video.thumbnail_url}
             renditions={renditions}
             quality={quality}
@@ -209,7 +212,15 @@ function WatchPage() {
           <div className="min-w-0 flex-1">
             <span className="inline-block text-[10px] px-2 py-0.5 rounded-full bg-brand-purple uppercase font-bold tracking-wide mb-2">{video.category}</span>
             <h1 className="font-display font-black text-2xl uppercase leading-tight">{video.title}</h1>
-            {profile && (
+            {externalCreator ? (
+              <div className="mt-2 inline-flex items-center gap-2">
+                <span className="w-10 h-10 rounded-full bg-bg-surface border border-rise flex items-center justify-center font-bold">▶</span>
+                <div>
+                  <div className="font-semibold">{externalCreator}</div>
+                  <div className="text-xs text-text-tertiary">Original YouTube creator</div>
+                </div>
+              </div>
+            ) : profile && (
               <Link to="/$username" params={{ username: profile.username }} className="mt-2 inline-flex items-center gap-2 group">
                 <UserAvatar src={profile.avatar_url} name={profile.display_name ?? profile.username} />
                 <div>

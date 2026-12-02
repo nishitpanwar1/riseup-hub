@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { IntentGateway } from "@/components/IntentGateway";
 import { emptySignals, rankFeed } from "@/lib/ranking";
 import { Button } from "@/components/ui/button";
+import { getExternalCreator, getYouTubeThumbnail } from "@/lib/youtube";
 
 type Search = { q?: string; cat?: string; view?: string };
 
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/feed")({
   component: FeedPage,
 });
 
-const CATEGORIES = ["all", "trending", "fitness", "discipline", "study", "mindset", "finance", "morning", "entrepreneur", "sports"] as const;
+const CATEGORIES = ["all", "trending", "fitness", "discipline", "study", "mindset", "finance", "morning", "entrepreneur", "sports", "nutrition", "productivity"] as const;
 function FeedPage() {
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -236,16 +237,18 @@ function FeedPage() {
 
 function VideoCard({ video }: { video: any }) {
   const profile = Array.isArray(video.profiles) ? video.profiles[0] : video.profiles;
+  const externalCreator = getExternalCreator(video.tags);
+  const thumbnail = video.thumbnail_url || getYouTubeThumbnail(video.video_url);
   return <article className="group relative min-w-0">
     <Link to="/watch/$id" params={{ id: video.id }} className="feed-video-image corner-cut block relative aspect-video overflow-hidden rounded-none bg-media">
-      {video.thumbnail_url ? <img src={video.thumbnail_url} alt={video.title} className="w-full h-full object-cover" loading="lazy" /> : <video src={video.video_url} muted playsInline preload="metadata" onMouseEnter={e => e.currentTarget.play().catch(() => {})} onMouseLeave={e => { e.currentTarget.pause(); e.currentTarget.currentTime = 0; }} className="w-full h-full object-cover" />}
+      {thumbnail ? <img src={thumbnail} alt={video.title} className="w-full h-full object-cover" loading="lazy" /> : <video src={video.video_url} muted playsInline preload="metadata" onMouseEnter={e => e.currentTarget.play().catch(() => {})} onMouseLeave={e => { e.currentTarget.pause(); e.currentTarget.currentTime = 0; }} className="w-full h-full object-cover" />}
       <span className="absolute bottom-2 right-2 font-mono text-[11px] px-1.5 py-0.5 bg-media/85 text-media-foreground tabular-nums">{fmtDuration(video.duration)}</span>
       {video.category && <span className="absolute left-2 top-2 font-mono text-[10px] uppercase tracking-wide px-1.5 py-0.5 bg-bg-card/90 border border-rise text-text-primary">{video.category}</span>}
     </Link>
     <div className="feed-video-info pt-2.5 pr-7">
       <Link to="/watch/$id" params={{ id: video.id }} className="video-title font-display font-bold leading-[1.3] line-clamp-2 text-[15px]">{video.title}</Link>
       <div className="video-meta meta-tag mt-1.5 flex items-center gap-1.5 flex-wrap">
-        {profile?.username && <Link to="/$username" params={{ username: profile.username }} className="hover:text-brand-orange truncate max-w-[160px]">@{profile.username}</Link>}
+        {externalCreator ? <span className="truncate max-w-[180px]">Original creator · {externalCreator}</span> : profile?.username && <Link to="/$username" params={{ username: profile.username }} className="hover:text-brand-orange truncate max-w-[160px]">@{profile.username}</Link>}
         <span aria-hidden="true">·</span>
         <span>{formatK(video.view_count)} views</span>
         <span aria-hidden="true">·</span>
