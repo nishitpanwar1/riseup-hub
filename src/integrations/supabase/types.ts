@@ -27,6 +27,7 @@ export type Database = {
           title: string
           video_id: string | null
         }
+        ComputedFields: never
         Insert: {
           challenge_days?: number | null
           created_at?: string | null
@@ -90,6 +91,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accepts_money?: boolean
           accepts_tokens?: boolean
@@ -161,6 +163,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           completed_at?: string | null
@@ -200,6 +203,7 @@ export type Database = {
           following_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           follower_id: string
@@ -240,6 +244,7 @@ export type Database = {
           type: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -277,19 +282,20 @@ export type Database = {
           created_at: string
           currency: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           product_id: string
           seller_id: string
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           buyer_id?: string | null
           created_at?: string
           currency?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           product_id: string
           seller_id: string
           status?: string
@@ -301,7 +307,7 @@ export type Database = {
           created_at?: string
           currency?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           product_id?: string
           seller_id?: string
           status?: string
@@ -347,6 +353,7 @@ export type Database = {
           trust_score: number | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -388,6 +395,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -430,6 +438,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           check_in_count?: number | null
           completed?: boolean | null
@@ -474,6 +483,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           current_streak?: number | null
           id?: string
@@ -515,6 +525,7 @@ export type Database = {
           type: string | null
           video_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string | null
@@ -566,6 +577,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           categories?: string[] | null
           id?: string
@@ -597,6 +609,7 @@ export type Database = {
           minutes_budget: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           categories?: string[]
           created_at?: string
@@ -634,6 +647,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_identifier: string
           created_at?: string
@@ -673,6 +687,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number | null
           id?: string
@@ -708,6 +723,7 @@ export type Database = {
           user_id: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -748,6 +764,7 @@ export type Database = {
           user_id: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -786,6 +803,7 @@ export type Database = {
           user_id: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -829,6 +847,7 @@ export type Database = {
           user_id: string | null
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           completion_rate?: number | null
           created_at?: string | null
@@ -867,7 +886,7 @@ export type Database = {
       videos: {
         Row: {
           audio_source_id: string | null
-          captions: Json
+          captions: NonNullable<Json>
           captions_status: string
           category: string
           comment_count: number | null
@@ -878,7 +897,7 @@ export type Database = {
           is_short: boolean | null
           like_count: number | null
           remix_of: string | null
-          renditions: Json
+          renditions: NonNullable<Json>
           save_count: number | null
           share_count: number | null
           status: string | null
@@ -889,9 +908,10 @@ export type Database = {
           video_url: string
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           audio_source_id?: string | null
-          captions?: Json
+          captions?: NonNullable<Json>
           captions_status?: string
           category: string
           comment_count?: number | null
@@ -902,7 +922,7 @@ export type Database = {
           is_short?: boolean | null
           like_count?: number | null
           remix_of?: string | null
-          renditions?: Json
+          renditions?: NonNullable<Json>
           save_count?: number | null
           share_count?: number | null
           status?: string | null
@@ -915,7 +935,7 @@ export type Database = {
         }
         Update: {
           audio_source_id?: string | null
-          captions?: Json
+          captions?: NonNullable<Json>
           captions_status?: string
           category?: string
           comment_count?: number | null
@@ -926,7 +946,7 @@ export type Database = {
           is_short?: boolean | null
           like_count?: number | null
           remix_of?: string | null
-          renditions?: Json
+          renditions?: NonNullable<Json>
           save_count?: number | null
           share_count?: number | null
           status?: string | null
@@ -967,7 +987,7 @@ export type Database = {
     }
     Functions: {
       check_in_streak: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           current_streak: number
           longest_streak: number
